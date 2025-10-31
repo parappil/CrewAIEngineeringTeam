@@ -1,0 +1,3 @@
+default_object=default.obj
+window_width=800
+window_height=600

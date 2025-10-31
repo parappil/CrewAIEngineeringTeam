@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - GOOGLE_MODEL=${GOOGLE_MODEL:-gemini-2.0-flash-001}
+      - GEMINI_API_KEY=${GOOGLE_API_KEY}  # for LiteLLM fallback
+      - LLM_PROVIDER=${LLM_PROVIDER:-gemini}
+      - LLM_MODEL=${LLM_MODEL:-gemini/gemini-2.0-flash-001}
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+    volumes:
+      - ./generated_projects:/app/generated_projects
+      - ./temp:/app/temp
+      - ./static:/app/static
+    restart: unless-stopped

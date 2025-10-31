@@ -1,0 +1,11 @@
+{
+  "name": "project-1761943080934",
+  "version": "1.0.0",
+  "description": "create a c++ desktop application to run on mac that will display the basic 3D objects. The basic 3D ",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "dev": "nodemon src/main.js",
+    "test": "jest"
+  }
+}

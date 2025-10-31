@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrewAI Engineering Team Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container" id="appContainer">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>🤖 CrewAI Engineering Team Manager</h1>
+                <p class="subtitle">Build production-ready projects with AI-powered engineering teams</p>
+            </div>
+            <div class="status-badge" id="statusBadge">
+                <span class="status-indicator"></span>
+                <span class="status-text">Ready</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel: Configuration -->
+            <aside class="config-panel">
+                <div class="panel-card">
+                    <h2>⚙️ Team Configuration</h2>
+                    <p class="panel-description">Configure your AI engineering team</p>
+                    
+                    <div class="team-roles" id="teamRoles">
+                        <!-- Dynamic team member controls will be inserted here -->
+                    </div>
+
+                    <div class="team-summary">
+                        <h3>Team Summary</h3>
+                        <div class="summary-item">
+                            <span>Total Members:</span>
+                            <strong id="totalMembers">0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Requirements -->
+                <div class="panel-card">
+                    <h2>📝 Project Requirements</h2>
+                    <textarea 
+                        id="projectRequirements" 
+                        class="requirements-input"
+                        placeholder="Enter your project requirements here... (e.g., Build a real-time chat application with user authentication, file sharing, and notification system)"
+                    ></textarea>
+                    <div class="input-footer">
+                        <span class="char-counter" id="charCounter">0 characters</span>
+                        <button class="btn-text" id="clearBtn">Clear</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center Panel: Orchestration & Progress -->
+            <main class="orchestration-panel">
+                <!-- Control Panel -->
+                <div class="control-panel">
+                    <button class="btn btn-primary btn-large" id="generateBtn">
+                        <span class="btn-icon">🚀</span>
+                        Generate Project
+                    </button>
+                    <div class="secondary-actions">
+                        <button class="btn btn-secondary" id="downloadBtn" disabled>
+                            <span class="btn-icon">📦</span>
+                            Download ZIP
+                        </button>
+                        <button class="btn btn-outline" id="githubBtn" disabled>
+                            <span class="btn-icon">📤</span>
+                            Push to GitHub
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Visualization -->
+                <div class="progress-section" id="progressSection" style="display: none;">
+                    <div class="circular-progress-container">
+                        <svg class="circular-progress" viewBox="0 0 200 200">
+                            <circle class="progress-bg" cx="100" cy="100" r="85"></circle>
+                            <circle class="progress-bar" cx="100" cy="100" r="85" id="circularProgress"></circle>
+                        </svg>
+                        <div class="progress-text">
+                            <div class="progress-percentage" id="progressPercentage">0%</div>
+                            <div class="progress-label">Complete</div>
+                        </div>
+                    </div>
+                    <div class="time-estimate" id="timeEstimate">Estimated time: ~1 min</div>
+                </div>
+
+                <!-- Phase Progress Bars -->
+                <div class="phases-container" id="phasesContainer" style="display: none;">
+                    <!-- Dynamic phase progress bars will be inserted here -->
+                </div>
+
+                <!-- Real-Time Orchestration Display -->
+                <div class="orchestration-display" id="orchestrationDisplay" style="display: none;">
+                    <h2>👥 Agent Orchestration</h2>
+                    <div class="agents-grid" id="agentsGrid">
+                        <!-- Active agents will be displayed here -->
+                    </div>
+                    <div class="message-log">
+                        <h3>Activity Log</h3>
+                        <div class="log-messages" id="logMessages">
+                            <!-- Messages will be appended here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Output Display -->
+                <div class="output-section" id="outputSection" style="display: none;">
+                    <h2>📂 Generated Project</h2>
+                    
+                    <div class="output-tabs">
+                        <button class="tab-btn active" data-tab="structure">File Structure</button>
+                        <button class="tab-btn" data-tab="code">Code Preview</button>
+                        <button class="tab-btn" data-tab="security">Security</button>
+                        <button class="tab-btn" data-tab="scalability">Scalability</button>
+                        <button class="tab-btn" data-tab="tests">Test Coverage</button>
+                    </div>
+
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tab-structure">
+                            <div class="file-tree" id="fileTree"></div>
+                        </div>
+                        <div class="tab-pane" id="tab-code">
+                            <div class="code-preview">
+                                <pre><code id="codePreview">// Sample generated code will appear here</code></pre>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="tab-security">
+                            <div class="compliance-checklist" id="securityChecklist"></div>
+                        </div>
+                        <div class="tab-pane" id="tab-scalability">
+                            <div class="scalability-metrics" id="scalabilityMetrics"></div>
+                        </div>
+                        <div class="tab-pane" id="tab-tests">
+                            <div class="test-coverage" id="testCoverage"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- GitHub Modal -->
+    <div class="modal" id="githubModal">
+        <div class="modal-overlay" id="githubModalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📤 Push to GitHub</h2>
+                <button class="modal-close" id="githubModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="repoName">Repository Name</label>
+                    <input type="text" id="repoName" class="form-control" placeholder="my-awesome-project">
+                </div>
+                <div class="form-group">
+                    <label for="repoVisibility">Visibility</label>
+                    <select id="repoVisibility" class="form-control">
+                        <option value="public">Public</option>
+                        <option value="private">Private</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="branchName">Branch Name</label>
+                    <input type="text" id="branchName" class="form-control" value="main">
+                </div>
+                <div class="form-group">
+                    <label for="commitMessage">Commit Message</label>
+                    <textarea id="commitMessage" class="form-control" rows="3" placeholder="Initial commit: Project generated by CrewAI">Initial commit: Project generated by CrewAI</textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="githubCancelBtn">Cancel</button>
+                <button class="btn btn-primary" id="githubConfirmBtn">Confirm Push</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon" id="toastIcon"></span>
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+2025-10-31 10:59:13: 3D Object Viewer Stub - Testing core functionality
+2025-10-31 10:59:13: Configuration loaded from config.txt
+2025-10-31 10:59:13: Configuration loaded - Default object: default.obj
+2025-10-31 10:59:13: Window size: 800x600
+2025-10-31 10:59:13: Successfully loaded mesh from default.obj
+2025-10-31 10:59:13: Successfully loaded mesh with 36 vertices
+2025-10-31 10:59:13: Object added to scene. Total objects: 1
+2025-10-31 10:59:13: Scene updated successfully
+2025-10-31 10:59:13: Core functionality test completed successfully!

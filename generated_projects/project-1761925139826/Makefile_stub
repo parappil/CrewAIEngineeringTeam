@@ -1,0 +1,34 @@
+# Makefile for 3D Object Viewer Stub (without Metal)
+
+CXX = clang++
+CXXFLAGS = -std=c++17 -Wall -Wextra -O2
+INCLUDES = -Isrc -Isrc/core -Isrc/services -Isrc/config
+
+TARGET = 3DObjectViewer_stub
+BUILD_DIR = build
+
+SOURCES = \
+    src/main_stub.cpp \
+    src/services/ResourceLoader.cpp \
+    src/services/DataStorage.cpp \
+    src/services/SceneManager.cpp \
+    src/config/ConfigurationManager.cpp
+
+OBJECTS = $(SOURCES:src/%.cpp=$(BUILD_DIR)/%.o)
+
+all: $(TARGET)
+
+$(TARGET): $(OBJECTS)
+	$(CXX) $(CXXFLAGS) $(OBJECTS) -o $(TARGET)
+
+$(BUILD_DIR)/%.o: src/%.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -c $< -o $@
+
+clean:
+	rm -rf $(BUILD_DIR) $(TARGET)
+
+run: $(TARGET)
+	./$(TARGET)
+
+.PHONY: all clean run
